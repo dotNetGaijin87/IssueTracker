@@ -15,6 +15,7 @@ import IssueTypeIcon from '@/components/issueType/IssueTypeIcon';
 import KanbanCardShell from '@/components/kanbanCard/KanbanCard';
 import TooltipNavButtonBase from '@/components/toolTipNavButton/TooltipNavButtonBase';
 import displayError from '@/helpers/errorHandling/displayError';
+import truncate from '@/helpers/text/truncate';
 import type { IssueId, ProjectId } from '@/models/ids';
 import {
   issueProgresses,
@@ -39,10 +40,6 @@ type BoardCard = {
 
 interface Props {
   cards: KanbanCard[];
-}
-
-function truncate(value: string, maxLength: number): string {
-  return value.length > maxLength ? `${value.slice(0, maxLength)}...` : value;
 }
 
 function toBoard(cards: KanbanCard[]): KanbanBoard<BoardCard> {

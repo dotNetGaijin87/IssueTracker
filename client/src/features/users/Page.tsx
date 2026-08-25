@@ -28,17 +28,21 @@ function UsersPage() {
     setCriteria((current) => ({ ...current, page }));
   };
 
-  if (loading) return <LoadingPage />;
-
   return (
     <>
       <UsersSearch onSearch={setCriteria} />
-      <UsersTable users={data.items} />
-      <Pagination
-        pageCount={data.pageCount}
-        page={data.page}
-        onChange={handlePaginationChange}
-      />
+      {loading ? (
+        <LoadingPage />
+      ) : (
+        <>
+          <UsersTable users={data.items} />
+          <Pagination
+            pageCount={data.pageCount}
+            page={data.page}
+            onChange={handlePaginationChange}
+          />
+        </>
+      )}
     </>
   );
 }

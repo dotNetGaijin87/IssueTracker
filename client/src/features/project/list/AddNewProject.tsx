@@ -45,27 +45,28 @@ function AddNewProject() {
     mode: 'all'
   });
 
-  const validateAndSubmitForm = handleSubmit(async (values) => {
-    try {
-      setCreating(true);
-      await adapter.Project.create(values);
-      toast.success('New project created');
-      reset(DEFAULT_VALUES);
-      setDialogOpen(false);
-    } catch (error) {
-      displayError(error, 'Creating project error');
-    } finally {
-      setCreating(false);
-    }
-  });
-
+  /** Cancelling must not leave the previous attempt's input behind. */
   const handleClose = () => {
+    reset(DEFAULT_VALUES);
     setDialogOpen(false);
   };
 
   const handleOpen = () => {
     setDialogOpen(true);
   };
+
+  const validateAndSubmitForm = handleSubmit(async (values) => {
+    try {
+      setCreating(true);
+      await adapter.Project.create(values);
+      toast.success('New project created');
+      handleClose();
+    } catch (error) {
+      displayError(error, 'Creating project error');
+    } finally {
+      setCreating(false);
+    }
+  });
 
   return (
     <>

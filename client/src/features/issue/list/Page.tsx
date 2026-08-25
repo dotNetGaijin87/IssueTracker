@@ -17,6 +17,7 @@ import IssueTypeBadge from '@/components/issueType/IssueTypeBadge';
 import Pagination from '@/components/pagination/Pagination';
 import TableContainer from '@/components/tableContainer/TableContainer';
 import { useProjectId } from '@/helpers/routing/useRouteId';
+import truncate from '@/helpers/text/truncate';
 import safelyConvertDateTime from '@/helpers/time/safelyConvertDateTime';
 import { useAsyncResource } from '@/helpers/useAsyncResource';
 import LoadingPage from '@/layout/common/LoadingPage';
@@ -27,10 +28,6 @@ import ActionBar from './ActionBar';
 const MAX_SUMMARY_LENGTH = 30;
 
 const EMPTY: Paginated<Issue> = emptyPage<Issue>();
-
-function truncate(value: string, maxLength: number): string {
-  return value.length > maxLength ? `${value.slice(0, maxLength)}...` : value;
-}
 
 function IssuesListPage() {
   const projectId = useProjectId();

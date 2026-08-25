@@ -55,6 +55,16 @@ function AddNewIssue() {
     reset
   } = useForm<FormValues>({ defaultValues: DEFAULT_VALUES, mode: 'all' });
 
+  /** Cancelling must not leave the previous attempt's input behind. */
+  const handleClose = () => {
+    reset(DEFAULT_VALUES);
+    setDialogOpen(false);
+  };
+
+  const handleOpen = () => {
+    setDialogOpen(true);
+  };
+
   const validateAndSubmitForm = handleSubmit(async (values) => {
     if (projectId === undefined) return;
 
@@ -62,22 +72,13 @@ function AddNewIssue() {
       setCreating(true);
       await adapter.Issue.create({ ...values, projectId });
       toast.success('New issue created');
-      reset(DEFAULT_VALUES);
-      setDialogOpen(false);
+      handleClose();
     } catch (error) {
       displayError(error, 'Creating issue error');
     } finally {
       setCreating(false);
     }
   });
-
-  const handleClose = () => {
-    setDialogOpen(false);
-  };
-
-  const handleOpen = () => {
-    setDialogOpen(true);
-  };
 
   return (
     <>

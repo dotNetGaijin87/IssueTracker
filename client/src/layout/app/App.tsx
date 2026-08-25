@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import { Box, CssBaseline, ThemeProvider } from '@mui/material';
 import { ToastContainer } from 'react-toastify';
@@ -26,10 +26,10 @@ import getTheme from './styles';
 function App() {
   const [darkMode, setDarkMode] = useState(true);
   const palleteType = darkMode ? 'dark' : 'light';
-  const theme = getTheme(palleteType);
+  const theme = useMemo(() => getTheme(palleteType), [palleteType]);
 
   function handleThemeChange() {
-    setDarkMode(!darkMode);
+    setDarkMode((current) => !current);
   }
 
   return (
