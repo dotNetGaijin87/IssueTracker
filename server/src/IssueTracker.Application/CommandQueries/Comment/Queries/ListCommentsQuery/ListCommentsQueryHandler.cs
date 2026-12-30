@@ -23,7 +23,7 @@ public class ListCommentsQueryHandler : IRequestHandler<ListCommentsQuery, Comme
                 .AsNoTracking()
                 .Where(x => x.IssueId == query.IssueId)
                 .IfPropertyNotNullApplyWhere(query.CreatedBy, x => x.UserId.StartsWith(query.CreatedBy))
-                .IfPropertyNotNullApplyWhere(query.Content, x => x.Content.StartsWith(query.IssueId));
+                .IfPropertyNotNullApplyWhere(query.Content, x => x.Content.StartsWith(query.Content));
 
             int rowCount = baseQuery.Distinct().Count();
 

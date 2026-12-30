@@ -118,6 +118,22 @@ public class ListCommentsQueryHandlerTests
     }
 
     [Fact]
+    public async Task Handle_FilteringByContent_ReturnsMatchingComments()
+    {
+        // ARRANGE
+        AppDbContext dbContext = await GetDbSeededWith13Comments();
+        var query = new ListCommentsQuery() { IssueId = "Issue_1", Content = "Content_1", PageSize = 10 };
+        var handler = new ListCommentsQueryHandler(dbContext);
+
+        // ACT
+        CommentListVm commentList = await handler.Handle(query, new CancellationToken());
+
+        // ASSERT
+        commentList.Comments.Count().Should().Be(5);
+        commentList.Comments.Should().OnlyContain(x => x.Content.StartsWith("Content_1"));
+    }
+
+    [Fact]
     public async Task Handle_ThrowsException()
     {
         // ARRANGE
