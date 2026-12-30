@@ -264,6 +264,22 @@ public class ListPermissionsQueryHandlerTests
     }
 
     [Fact]
+    public async Task Handle_RecordsFillLastPage_NoEmptyPageCounted()
+    {
+        // ARRANGE
+        using AppDbContext dbContext = await GetSeededDbWith3Users5Issues12Permissions();
+        var mapper = AutoMapperHelpers.CreateAutoMapper();
+        var command = new ListPermissionsQuery() { PageSize = 6 };
+        var handler = new ListPermissionsQueryHandler(dbContext, mapper);
+
+        // ACT
+        PermissionsVm result = await handler.Handle(command, new CancellationToken());
+
+        // ASSERT
+        result.PageCount.Should().Be(2);
+    }
+
+    [Fact]
     public async Task Handle_ThrowsException()
     {
         // ARRANGE

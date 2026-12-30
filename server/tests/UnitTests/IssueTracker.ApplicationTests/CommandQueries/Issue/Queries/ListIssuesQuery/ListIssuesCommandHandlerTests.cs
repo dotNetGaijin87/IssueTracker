@@ -138,6 +138,22 @@ public class ListIssuesCommandHandlerTests
         return dbContext;
     }
 
+    [Fact]
+    public async Task Handle_RecordsFillLastPage_NoEmptyPageCounted()
+    {
+        // ARRANGE
+        using AppDbContext dbContext = GetDbWith3Users2Projects10Issues(default);
+        var mapper = AutoMapperHelpers.CreateAutoMapper();
+        var command = new ListIssuesQuery { PageSize = 5 };
+        var handler = new ListIssuesQueryHandler(dbContext, mapper);
+
+        // ACT
+        IssueListVm result = await handler.Handle(command, new CancellationToken());
+
+        // ASSERT
+        result.PageCount.Should().Be(2);
+    }
+
     [Theory]
     [InlineData(IssueType.Bug, 2)]
     [InlineData(IssueType.Improvement, 8)]

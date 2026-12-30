@@ -44,7 +44,7 @@ public class ListUsersQueryHandler : IRequestHandler<ListUsersQuery, UserListVm>
 
             var usersVm = new UserListVm
             {
-                PageCount = (rowCount / query.PageSize) + 1,
+                PageCount = (rowCount + query.PageSize - 1) / query.PageSize,
                 Page = query.Page,
                 Users = users.Select(x => _mapper.Map<User, UserVm>(x)).ToList()
             };

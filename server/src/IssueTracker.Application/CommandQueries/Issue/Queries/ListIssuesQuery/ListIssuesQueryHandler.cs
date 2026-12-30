@@ -47,7 +47,7 @@ public class ListIssuesQueryHandler : IRequestHandler<ListIssuesQuery, IssueList
 
             var issueListVm = new IssueListVm
             {
-                PageCount = (rowCount / query.PageSize) + 1,
+                PageCount = (rowCount + query.PageSize - 1) / query.PageSize,
                 Page = query.Page,
                 Issues = issues.Select(x => _mapper.Map<Issue, IssueVm>(x)).ToList(), 
             };

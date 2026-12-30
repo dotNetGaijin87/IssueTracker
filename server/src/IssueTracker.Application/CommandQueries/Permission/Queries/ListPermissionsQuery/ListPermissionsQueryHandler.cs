@@ -39,7 +39,7 @@ public class ListPermissionsQueryHandler : IRequestHandler<ListPermissionsQuery,
 
             var userIssueListVm = new PermissionsVm
             {
-                PageCount = (rowCount / query.PageSize) + 1,
+                PageCount = (rowCount + query.PageSize - 1) / query.PageSize,
                 Page = query.Page,
                 Permissions = userIssues.Select(x => _mapper.Map<Permission, PermissionVm>(x)).ToList(),
             };

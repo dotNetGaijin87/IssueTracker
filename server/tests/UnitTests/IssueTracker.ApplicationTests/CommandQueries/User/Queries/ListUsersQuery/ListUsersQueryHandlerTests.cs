@@ -195,6 +195,22 @@ public class ListUsersQueryHandlerTests
     }
 
     [Fact]
+    public async Task Handle_RecordsFillLastPage_NoEmptyPageCounted()
+    {
+        // ARRANGE
+        using AppDbContext dbContext = await GetSeededDbWith13Users(DateTime.MinValue);
+        var mapper = AutoMapperHelpers.CreateAutoMapper();
+        var command = new ListUsersQuery() { Id = "User_1", PageSize = 2 };
+        var handler = new ListUsersQueryHandler(dbContext, mapper);
+
+        // ACT
+        UserListVm result = await handler.Handle(command, new CancellationToken());
+
+        // ASSERT
+        result.PageCount.Should().Be(2);
+    }
+
+    [Fact]
     public async Task Handle_ThrowsException()
     {
         // ARRANGE
